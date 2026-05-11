@@ -1,0 +1,72 @@
+{
+  "name": "devcache-cleaner",
+  "version": "1.0.0",
+  "description": "Clear dev caches across your entire stack — in one command.",
+  "type": "module",
+  "bin": {
+    "devcache": "./cli/dist/cli/index.js",
+    "dcc": "./cli/dist/cli/index.js"
+  },
+  "files": [
+    "cli/dist",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cli",
+    "cache",
+    "cleaner",
+    "devtool",
+    "npm",
+    "yarn",
+    "pnpm",
+    "docker",
+    "git",
+    "developer-tools"
+  ],
+  "author": "DEV THAKUR <https://github.com/DEVTHAKUR-90>",
+  "license": "MIT",
+  "homepage": "https://github.com/DEVTHAKUR-90/devcache-cleaner",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DEVTHAKUR-90/devcache-cleaner.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:cli": "tsc -p tsconfig.cli.json && node -e \"require('fs').chmodSync('cli/dist/cli/index.js', 0o755)\"",
+    "start:cli": "node cli/dist/cli/index.js",
+    "dev:cli": "tsx watch cli/index.ts",
+    "prepublishOnly": "npm run build:cli"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^5.5.0",
+    "boxen": "^8.0.1",
+    "chalk": "^5.3.0",
+    "clsx": "2.1.1",
+    "commander": "^12.1.0",
+    "figlet": "^1.7.0",
+    "ora": "^8.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/figlet": "^1.5.8",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "tsx": "^4.19.2",
+    "typescript": "5.9.3",
+    "vite": "7.2.4",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}
